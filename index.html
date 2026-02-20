@@ -10,9 +10,9 @@
 
     <div class="login-box">
         <h2>Login</h2>
-        <input type="text" placeholder="Enter Name"><br>
-        <input type="password" placeholder="Enter Password"><br>
-        <button>Login</button>
+        <input type="text" id="username" placeholder="Enter Name"><br>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+        <button onclick="loginUser()">Login</button>
     </div>
 
     <div class="product-section">
@@ -21,16 +21,33 @@
         <div class="product">
             <h3>Rice</h3>
             <p>Price: ₹50/kg</p>
-            <button>Contact Seller</button>
+            <button onclick="contactSeller('Rice')">Contact Seller</button>
         </div>
 
         <div class="product">
             <h3>Tomato</h3>
             <p>Price: ₹30/kg</p>
-            <button>Contact Seller</button>
+            <button onclick="contactSeller('Tomato')">Contact Seller</button>
         </div>
 
     </div>
+
+<script>
+function loginUser() {
+    var name = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    if(name === "" || password === "") {
+        alert("Please enter username and password!");
+    } else {
+        alert("Welcome " + name + "! Login Successful.");
+    }
+}
+
+function contactSeller(product) {
+    alert("Seller contacted for " + product + "!");
+}
+</script>
 
 </body>
 </html>
